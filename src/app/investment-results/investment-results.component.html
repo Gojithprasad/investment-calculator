@@ -1,0 +1,29 @@
+@if (!results || results.length === 0)
+
+{<p class="center">Please enter investment details in the input form.</p> }
+@else{
+<table>
+    <thead>
+        <tr>
+            <th>Year</th>
+            <th>Total Savings at the Beginning of the Year</th>
+            <th>Interest Earned</th>
+            <th>Annual Contribution</th>
+            <th>Total Savings at the End of the Year</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (result of results; track result.year) {
+        <tr>
+            <td>{{ result.year }}</td>
+            <td>{{ result.totalAmountInvested | currency }}</td>
+            <td>{{ result.interest | currency }}</td>
+            <td>{{ result.annualInvestment | currency }}</td>
+            <td>{{ result.valueEndOfYear | currency }}</td>
+        </tr>
+        }
+    </tbody>
+
+</table>
+
+}
